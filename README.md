@@ -1,6 +1,8 @@
 # 👋 Привет, я Tahir Safarov
 
-Python-разработчик, интересуюсь бэкендом и автоматизацией.
+Python-бэкенд-разработчик. Интересуюсь бэкендом и автоматизацией.
+Сейчас углубляюсь в конкурентность и распределённые паттерны —
+идемпотентность, CAS-переходы состояния, геопоиск.
 
 ## 🛠️ Технологии
 - Python, FastAPI, Django
@@ -8,13 +10,15 @@ Python-разработчик, интересуюсь бэкендом и авт
 -  Git
 
 ## 🚀 Проекты
-- **[python-backend-lab](https://github.com/f0otstyle/python-backend-lab)** — Исследования.
-   - Здесь проводятся эксперименты (конкурентность, асинхронность, Redis, RabbitMQ).
-   - Здесь хранится *первая, сырая версия* проекта такси, которая использовалась как черновик 
-- **[python-backend-taxi-api](https://github.com/f0otstyle/python-backend-taxi-api)** - Актуальный REST API сервиса заказа такси на FastAPI.
-   - Реализована правильная слоистая архитектура (Clean Architecture: Router → Service → Repository).
-   - Включает: Docker Compose (PostgreSQL + Redis), CI/CD на GitHub Actions и строгую типизацию.
-   - Все проверенные решения и паттерны из `lab` переносятся и внедряются сюда.
+- **[python-backend-lab](https://github.com/f0otstyle/python-backend-lab)** — песочница экспериментов.
+   Конкурентность, async, Redis-паттерны (локи, rate limiting на ZSET), RabbitMQ.
+   Решения обкатываются здесь, затем переезжают в taxi-api. 
+- **[python-backend-taxi-api](https://github.com/f0otstyle/python-backend-taxi-api)** -диспетчерская такси на FastAPI.
+   - Слоистая архитектура (router → service → repository), SQLAlchemy 2.0 async
+   - Идемпотентные заказы: Redis-лок с токеном + Lua-release, UNIQUE-констрейнт как арбитр
+   - Статусная машина заказа на CAS-переходах: повторный start/finish → 409, чужой заказ → 403
+   - Поиск ближайших водителей: Redis GEO + фильтр по статусу + атомарный claim
+   - Docker Compose, pytest, GitHub Actions
 
 ## 📫 Контакты
 - Telegram: @f0otstyle
