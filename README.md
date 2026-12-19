@@ -1,24 +1,26 @@
 # 👋 Привет, я Tahir Safarov
 
-Python-бэкенд-разработчик. Интересуюсь бэкендом и автоматизацией.
-Сейчас углубляюсь в конкурентность и распределённые паттерны —
-идемпотентность, CAS-переходы состояния, геопоиск.
+Я Python-бэкенд-разработчик. Пишу асинхронные API на FastAPI и разбираюсь в том, как микросервисы обрабатывают одновременные запросы и повторную доставку событий.
 
-## 🛠️ Технологии
-- Python, FastAPI, Django
-- PostgreSQL, Docker, Pytest, Redis, RabbitMQ
--  Git
+## 🛠️ Стек
 
-## 🚀 Проекты
-- **[python-backend-lab](https://github.com/f0otstyle/python-backend-lab)** — песочница экспериментов.
-   Конкурентность, async, Redis-паттерны (локи, rate limiting на ZSET), RabbitMQ.
-   Решения обкатываются здесь, затем переезжают в taxi-api. 
-- **[python-backend-taxi-api](https://github.com/f0otstyle/python-backend-taxi-api)** -диспетчерская такси на FastAPI.
-   - Слоистая архитектура (router → service → repository), SQLAlchemy 2.0 async
-   - Идемпотентные заказы: Redis-лок с токеном + Lua-release, UNIQUE-констрейнт как арбитр
-   - Статусная машина заказа на CAS-переходах: повторный start/finish → 409, чужой заказ → 403
-   - Поиск ближайших водителей: Redis GEO + фильтр по статусу + атомарный claim
-   - Docker Compose, pytest, GitHub Actions
+- **Бэкенд** — Python, asyncio, FastAPI, Django
+- **Хранение данных** — PostgreSQL, SQLAlchemy 2.0 (async), Alembic, Redis
+- **Обмен сообщениями** — Apache Kafka, RabbitMQ
+- **Тестирование и инфраструктура** — pytest, Docker Compose, GitHub Actions
+
+## 🚕 [Taxi API](https://github.com/f0otstyle/python-backend-taxi-api)
+
+Развиваю бэкенд сервиса такси от создания заказа до оплаты поездки. Разделил монолит на шесть микросервисов, у каждого своя база PostgreSQL.
+
+- Ищу ближайших свободных водителей с помощью Redis GEO.
+- Использую Transactional Outbox, чтобы сохранять изменения в базе и события для публикации в одной транзакции.
+- В [сквозных тестах](https://github.com/f0otstyle/python-backend-taxi-api/blob/main/tests/microservices/test_trip_e2e.py) проверяю, что из двух водителей заказ получает только один, а деньги за поездку списываются один раз.
+
+## 🧪 [Python Backend Lab](https://github.com/f0otstyle/python-backend-lab)
+
+Здесь я сравниваю потоки, процессы и asyncio, экспериментирую с блокировками и ограничением частоты запросов в Redis, изучаю доставку сообщений в RabbitMQ. Веду конспекты по SQL, индексам и транзакциям.
 
 ## 📫 Контакты
-- Telegram: @f0otstyle
+
+Telegram — [@f0otstyle]
