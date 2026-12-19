@@ -23,4 +23,4 @@
 
 ## 📫 Контакты
 
-Telegram — [@f0otstyle]
+Telegram — @f0otstyle
